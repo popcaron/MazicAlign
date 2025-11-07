@@ -60,7 +60,20 @@ MazicAlign/
 
 ## 빠른 시작 (Quick Start)
 
-### 자동 실행 (권장)
+### 1. 의존성 설치 (최초 1회)
+
+**Windows:**
+```bash
+install.bat
+```
+
+**Linux/Mac/WSL:**
+```bash
+chmod +x install.sh
+./install.sh
+```
+
+### 2. 서버 실행
 
 **Windows:**
 ```bash
@@ -73,9 +86,11 @@ start-dev.bat
 ```
 
 실행 스크립트는 다음을 자동으로 수행합니다:
-1. 백엔드 서버 시작 (포트 5000)
-2. 프론트엔드 서버 시작 (포트 3000)
-3. 크롬 브라우저로 http://localhost:3000 열기
+1. Node.js 및 npm 설치 확인
+2. 의존성 자동 설치 (필요한 경우)
+3. 백엔드 서버 시작 (포트 5000)
+4. 프론트엔드 서버 시작 (포트 3000)
+5. 브라우저로 http://localhost:3000 자동 열기
 
 ### 수동 실행
 
@@ -110,6 +125,45 @@ stop-dev.bat
 - **프론트엔드**: http://localhost:3000
 - **백엔드 API**: http://localhost:5000
 - **헬스 체크**: http://localhost:5000/health
+
+## 문제 해결
+
+### "내부 또는 외부 명령어로 인식되지 않습니다" 오류
+
+**원인**: Node.js가 설치되지 않았거나 PATH에 등록되지 않음
+
+**해결방법**:
+1. Node.js 설치: https://nodejs.org/ (LTS 버전 권장)
+2. 설치 후 터미널/명령 프롬프트 재시작
+3. 확인: `node --version` 및 `npm --version` 실행
+
+### 의존성 설치 오류
+
+**해결방법**:
+```bash
+# Windows
+install.bat
+
+# Linux/Mac
+./install.sh
+```
+
+### 포트 충돌 오류
+
+**원인**: 이미 5000번 또는 3000번 포트를 사용 중
+
+**해결방법**:
+```bash
+# Windows
+stop-dev.bat
+
+# Linux/Mac
+./stop-dev.sh
+```
+
+### 브라우저가 자동으로 열리지 않음
+
+**해결방법**: 수동으로 브라우저에서 http://localhost:3000 접속
 
 ## 개발 단계
 
