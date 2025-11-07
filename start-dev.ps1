@@ -58,22 +58,25 @@ if (-not (Test-Path "frontend\node_modules")) {
     Write-Host ""
 }
 
-# 백엔드 서버 실행
-Write-Host "[1/3] Starting Backend Server..." -ForegroundColor Yellow
+# 디렉토리 경로 설정
 $backendPath = Join-Path $PSScriptRoot "backend"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$backendPath'; npm run dev" -WindowStyle Normal
+$frontendPath = Join-Path $PSScriptRoot "frontend"
 
-# 잠시 대기 (백엔드 시작 대기)
-Start-Sleep -Seconds 5
+# 백엔드 서버 실행
+Write-Host "[1/3] Starting Backend Server (port 5000)..." -ForegroundColor Yellow
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$backendPath'; npm run dev" -WindowStyle Normal
+
+# 백엔드 시작 대기
+Write-Host "      Waiting for backend to start..." -ForegroundColor Yellow
+Start-Sleep -Seconds 8
 
 # 프론트엔드 서버 실행
-Write-Host "[2/3] Starting Frontend Server..." -ForegroundColor Yellow
-$frontendPath = Join-Path $PSScriptRoot "frontend"
-Start-Process powershell -ArgumentList "-NoExit", "-Command", "cd '$frontendPath'; npm run dev" -WindowStyle Normal
+Write-Host "[2/3] Starting Frontend Server (port 3000)..." -ForegroundColor Yellow
+Start-Process powershell -ArgumentList "-NoExit", "-Command", "Set-Location '$frontendPath'; npm run dev" -WindowStyle Normal
 
-# 잠시 대기 (프론트엔드 시작 대기)
-Write-Host "[3/3] Waiting for servers to start..." -ForegroundColor Yellow
-Start-Sleep -Seconds 10
+# 프론트엔드 시작 대기
+Write-Host "[3/3] Waiting for frontend to start..." -ForegroundColor Yellow
+Start-Sleep -Seconds 12
 
 # 브라우저로 URL 열기
 Write-Host "Opening Browser..." -ForegroundColor Yellow
