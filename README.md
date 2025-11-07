@@ -1,1 +1,67 @@
 # MazicAlign
+
+투명교정장치 클라우드 기반 3D 데이터 관리 및 조정 플랫폼
+
+## 프로젝트 개요
+
+교정 전문의 및 기공소 고객이 3D STL 데이터 기반의 교정 프로젝트를 생성/관리하고, 실시간으로 조정 및 변경 내역을 공유하며, 최종 수정된 데이터를 안전하게 다운로드할 수 있는 클라우드 기반 웹 플랫폼입니다.
+
+## 기술 스택
+
+### Frontend
+- React 18 + TypeScript
+- Vite (빌드 툴)
+- Babylon.js (3D WebGL 렌더링)
+- Tailwind CSS (스타일링)
+- Firebase SDK (인증 및 데이터베이스)
+
+### Backend
+- Node.js + Express
+- TypeScript
+- Firebase Admin SDK
+- Cloud Storage (파일 저장)
+
+## 프로젝트 구조
+
+```
+MazicAlign/
+├── frontend/                    # React 프론트엔드
+│   ├── src/
+│   │   ├── components/         # 재사용 가능한 UI 컴포넌트
+│   │   ├── pages/              # 페이지 컴포넌트
+│   │   ├── hooks/              # 커스텀 훅
+│   │   ├── services/           # API 호출, Firebase 연동
+│   │   ├── utils/              # 유틸리티 함수
+│   │   ├── types/              # TypeScript 타입 정의
+│   │   ├── config/             # 설정 파일
+│   │   └── assets/             # 정적 파일
+│   └── public/
+├── backend/                     # Node.js 백엔드
+│   ├── src/
+│   │   ├── controllers/        # 라우트 핸들러
+│   │   ├── services/           # 비즈니스 로직
+│   │   ├── models/             # 데이터 모델
+│   │   ├── middlewares/        # 미들웨어
+│   │   ├── routes/             # 라우트 정의
+│   │   ├── utils/              # 유틸리티 함수
+│   │   └── config/             # 설정 파일
+└── README.md
+```
+
+## 주요 기능
+
+1. **3D STL 뷰어** - Babylon.js 기반 실시간 3D 모델 뷰어
+2. **프로젝트 관리** - 프로젝트 생성/수정/삭제 및 다중 STL 파일 관리
+3. **권한 관리** - 마스터/고객 계정 분리 및 프로젝트 코드 기반 접근 제어
+4. **실시간 동기화** - Firestore 기반 실시간 데이터 동기화
+5. **변경 이력 로깅** - STL 조정 내역 자동 기록 및 히스토리 관리
+6. **파일 다운로드** - 수정된 STL 파일 서버 측 재생성 및 다운로드
+7. **문서 연동** - PDF/TXT 업로드 및 메타데이터 자동 추출
+
+## 개발 단계
+
+- [x] 1단계: 프로젝트 구조 설계 및 생성
+- [ ] 1단계: 인프라 및 핵심 뷰어 구축
+- [ ] 2단계: 프로젝트 관리 및 데이터 로깅
+- [ ] 3단계: 고급 기능 및 서버 통합
+- [ ] 4단계: 테스트 및 안정화
