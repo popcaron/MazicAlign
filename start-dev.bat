@@ -100,7 +100,7 @@ set "FRONTEND_DIR=%~dp0frontend"
 
 REM 백엔드 서버 실행
 echo [1/3] Starting Backend Server (port 5000)...
-start "MazicAlign Backend" cmd /k "cd /d "%BACKEND_DIR%" && npm run dev"
+start "MazicAlign Backend" cmd /k "cd /d %BACKEND_DIR% && npm run dev"
 
 REM 백엔드 시작 대기
 echo       Waiting for backend to start...
@@ -108,7 +108,7 @@ timeout /t 8 /nobreak >nul
 
 REM 프론트엔드 서버 실행
 echo [2/3] Starting Frontend Server (port 3000)...
-start "MazicAlign Frontend" cmd /k "cd /d "%FRONTEND_DIR%" && npm run dev"
+start "MazicAlign Frontend" cmd /k "cd /d %FRONTEND_DIR% && npm run dev"
 
 REM 프론트엔드 시작 대기
 echo [3/3] Waiting for frontend to start...
