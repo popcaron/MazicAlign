@@ -58,10 +58,63 @@ MazicAlign/
 6. **파일 다운로드** - 수정된 STL 파일 서버 측 재생성 및 다운로드
 7. **문서 연동** - PDF/TXT 업로드 및 메타데이터 자동 추출
 
+## 빠른 시작 (Quick Start)
+
+### 자동 실행 (권장)
+
+**Windows:**
+```bash
+start-dev.bat
+```
+
+**Linux/Mac/WSL:**
+```bash
+./start-dev.sh
+```
+
+실행 스크립트는 다음을 자동으로 수행합니다:
+1. 백엔드 서버 시작 (포트 5000)
+2. 프론트엔드 서버 시작 (포트 3000)
+3. 크롬 브라우저로 http://localhost:3000 열기
+
+### 수동 실행
+
+**백엔드:**
+```bash
+cd backend
+npm run dev
+```
+
+**프론트엔드:**
+```bash
+cd frontend
+npm run dev
+```
+
+### 서버 종료
+
+**Windows:**
+```bash
+stop-dev.bat
+```
+
+**Linux/Mac/WSL:**
+```bash
+./stop-dev.sh
+```
+
+또는 실행 창에서 `Ctrl+C`를 누르세요.
+
+## 접속 주소
+
+- **프론트엔드**: http://localhost:3000
+- **백엔드 API**: http://localhost:5000
+- **헬스 체크**: http://localhost:5000/health
+
 ## 개발 단계
 
 - [x] 1단계: 프로젝트 구조 설계 및 생성
-- [ ] 1단계: 인프라 및 핵심 뷰어 구축
-- [ ] 2단계: 프로젝트 관리 및 데이터 로깅
+- [x] 1단계: 인프라 및 핵심 뷰어 구축
+- [x] 2단계: 프로젝트 관리 및 데이터 로깅
 - [ ] 3단계: 고급 기능 및 서버 통합
 - [ ] 4단계: 테스트 및 안정화
