@@ -6,6 +6,10 @@ import { useSTLFiles } from '@hooks/useSTLFiles';
 import STLViewer from '@components/STLViewer';
 import STLFileList from '@components/STLFileList';
 import ViewerControls from '@components/ViewerControls';
+import TransformPanel from '@components/TransformPanel';
+import HistoryViewer from '@components/HistoryViewer';
+import type { AdjustmentType } from '@types/stl.types';
+import { eulerToQuaternion, calculateDelta, normalizeTransform } from '@utils/transform.utils';
 
 /**
  * 3D 뷰어 페이지
@@ -22,10 +26,15 @@ const ViewerPage: React.FC = () => {
     uploadFile,
     toggleVisibility,
     deleteFile,
+    adjustSTL,
   } = useSTLFiles(projectId);
 
   const [selectedFileId, setSelectedFileId] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
+  const [rightPanelTab, setRightPanelTab] = useState<'transform' | 'history'>('transform');
+
+  // 선택된 파일 객체
+  const selectedFile = stlFiles.find((f) => f.stlId === selectedFileId) || null;
 
   // 인증되지 않은 경우 로그인 페이지로 리다이렉트
   useEffect(() => {
@@ -57,6 +66,80 @@ const ViewerPage: React.FC = () => {
 
     setUploading(false);
     e.target.value = ''; // 입력 초기화
+  };
+
+  /**
+   * Transform 변경 핸들러
+   */
+  const handleTransformChange = async (
+    type: AdjustmentType,
+    axis: 'x' | 'y' | 'z',
+    value: number
+  ) => {
+    if (!selectedFile || !user || !projectId) return;
+
+    const oldTransform = selectedFile.currentTransform;
+    let newTransform = { ...oldTransform };
+    let deltaValue: any = {};
+
+    // Transform 타입에 따라 업데이트
+    if (type === 'Translation') {
+      newTransform.translation = {
+        ...newTransform.translation,
+        [axis]: value,
+      };
+      deltaValue = { [axis]: value - oldTransform.translation[axis] };
+    } else if (type === 'Rotation') {
+      // Euler 각도를 Quaternion으로 변환
+      const euler = { x: 0, y: 0, z: 0, [axis]: value };
+      const quaternion = eulerToQuaternion(euler);
+      newTransform.rotation = {
+        x: quaternion.x,
+        y: quaternion.y,
+        z: quaternion.z,
+        w: quaternion.w,
+      };
+      deltaValue = { [axis]: value };
+    } else if (type === 'Scale') {
+      newTransform.scale = {
+        ...newTransform.scale,
+        [axis]: value,
+      };
+      deltaValue = { [axis]: value - oldTransform.scale[axis] };
+    }
+
+    // STL 파일 조정 (로그 기록 포함)
+    await adjustSTL(
+      projectId,
+      selectedFile.stlId,
+      user.userId,
+      type,
+      deltaValue,
+      newTransform
+    );
+  };
+
+  /**
+   * Transform 리셋 핸들러
+   */
+  const handleTransformReset = async () => {
+    if (!selectedFile || !user || !projectId) return;
+
+    const defaultTransform = {
+      translation: { x: 0, y: 0, z: 0 },
+      rotation: { x: 0, y: 0, z: 0, w: 1 },
+      scale: { x: 1, y: 1, z: 1 },
+    };
+
+    // 각 축에 대해 리셋
+    await adjustSTL(
+      projectId,
+      selectedFile.stlId,
+      user.userId,
+      'Translation',
+      { x: -selectedFile.currentTransform.translation.x, y: -selectedFile.currentTransform.translation.y, z: -selectedFile.currentTransform.translation.z },
+      defaultTransform
+    );
   };
 
   /**
@@ -149,8 +232,8 @@ const ViewerPage: React.FC = () => {
 
       {/* Main Content */}
       <div className="flex-1 flex overflow-hidden">
-        {/* Sidebar - STL File List */}
-        <aside className="w-80 bg-white border-r border-gray-200 overflow-y-auto">
+        {/* Left Sidebar - STL File List */}
+        <aside className="w-64 bg-white border-r border-gray-200 overflow-y-auto flex-shrink-0">
           <div className="p-4">
             <h2 className="text-lg font-semibold text-gray-900 mb-4">STL Files</h2>
             {filesLoading ? (
@@ -183,17 +266,52 @@ const ViewerPage: React.FC = () => {
               onResetView={handleResetView}
             />
           </div>
-
-          {/* Info Panel */}
-          {selectedFileId && (
-            <div className="absolute bottom-4 left-4 bg-white rounded-lg shadow-lg p-4 max-w-sm">
-              <h3 className="font-semibold text-gray-900 mb-2">Selected File</h3>
-              <p className="text-sm text-gray-600">
-                {stlFiles.find((f) => f.stlId === selectedFileId)?.fileName}
-              </p>
-            </div>
-          )}
         </main>
+
+        {/* Right Sidebar - Transform & History */}
+        <aside className="w-80 bg-white border-l border-gray-200 flex-shrink-0 flex flex-col">
+          {/* 탭 헤더 */}
+          <div className="flex border-b border-gray-200">
+            <button
+              onClick={() => setRightPanelTab('transform')}
+              className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                rightPanelTab === 'transform'
+                  ? 'text-primary-600 border-b-2 border-primary-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              Transform
+            </button>
+            <button
+              onClick={() => setRightPanelTab('history')}
+              className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
+                rightPanelTab === 'history'
+                  ? 'text-primary-600 border-b-2 border-primary-600'
+                  : 'text-gray-600 hover:text-gray-900'
+              }`}
+            >
+              History
+            </button>
+          </div>
+
+          {/* 탭 콘텐츠 */}
+          <div className="flex-1 overflow-y-auto">
+            {rightPanelTab === 'transform' ? (
+              <div className="p-4">
+                <TransformPanel
+                  selectedFile={selectedFile}
+                  onTransformChange={handleTransformChange}
+                  onReset={handleTransformReset}
+                />
+              </div>
+            ) : (
+              <HistoryViewer
+                stlId={selectedFileId || undefined}
+                className="h-full"
+              />
+            )}
+          </div>
+        </aside>
       </div>
     </div>
   );
