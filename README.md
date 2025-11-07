@@ -62,9 +62,14 @@ MazicAlign/
 
 ### 1. 의존성 설치 (최초 1회)
 
-**Windows:**
-```bash
+**Windows (CMD/명령 프롬프트):**
+```cmd
 install.bat
+```
+
+**Windows (PowerShell):**
+```powershell
+.\install.ps1
 ```
 
 **Linux/Mac/WSL:**
@@ -75,9 +80,14 @@ chmod +x install.sh
 
 ### 2. 서버 실행
 
-**Windows:**
-```bash
+**Windows (CMD/명령 프롬프트):**
+```cmd
 start-dev.bat
+```
+
+**Windows (PowerShell):**
+```powershell
+.\start-dev.ps1
 ```
 
 **Linux/Mac/WSL:**
@@ -108,9 +118,14 @@ npm run dev
 
 ### 서버 종료
 
-**Windows:**
-```bash
+**Windows (CMD/명령 프롬프트):**
+```cmd
 stop-dev.bat
+```
+
+**Windows (PowerShell):**
+```powershell
+.\stop-dev.ps1
 ```
 
 **Linux/Mac/WSL:**
@@ -128,6 +143,24 @@ stop-dev.bat
 
 ## 문제 해결
 
+### PowerShell에서 ".bat 파일이 인식되지 않습니다" 오류
+
+**원인**: PowerShell은 현재 디렉토리의 실행 파일을 자동으로 인식하지 않으며, `.bat` 파일 대신 `.ps1` 파일을 사용해야 합니다.
+
+**해결방법**:
+1. PowerShell 전용 스크립트 사용:
+   ```powershell
+   .\install.ps1
+   .\start-dev.ps1
+   .\stop-dev.ps1
+   ```
+2. 또는 명령 프롬프트(CMD)에서 `.bat` 파일 사용:
+   ```cmd
+   install.bat
+   start-dev.bat
+   stop-dev.bat
+   ```
+
 ### "내부 또는 외부 명령어로 인식되지 않습니다" 오류
 
 **원인**: Node.js가 설치되지 않았거나 PATH에 등록되지 않음
@@ -140,9 +173,12 @@ stop-dev.bat
 ### 의존성 설치 오류
 
 **해결방법**:
-```bash
-# Windows
+```cmd
+# Windows (CMD)
 install.bat
+
+# Windows (PowerShell)
+.\install.ps1
 
 # Linux/Mac
 ./install.sh
@@ -153,9 +189,12 @@ install.bat
 **원인**: 이미 5000번 또는 3000번 포트를 사용 중
 
 **해결방법**:
-```bash
-# Windows
+```cmd
+# Windows (CMD)
 stop-dev.bat
+
+# Windows (PowerShell)
+.\stop-dev.ps1
 
 # Linux/Mac
 ./stop-dev.sh
