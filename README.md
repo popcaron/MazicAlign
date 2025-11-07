@@ -62,78 +62,65 @@ MazicAlign/
 
 ### 1. 의존성 설치 (최초 1회)
 
-**Windows (CMD/명령 프롬프트):**
+**명령 프롬프트(CMD):**
 ```cmd
 install.bat
 ```
 
-**Windows (PowerShell):**
+**PowerShell:**
 ```powershell
 .\install.ps1
 ```
 
-**Linux/Mac/WSL:**
-```bash
-chmod +x install.sh
-./install.sh
-```
-
 ### 2. 서버 실행
 
-**Windows (CMD/명령 프롬프트):**
+**명령 프롬프트(CMD):**
 ```cmd
 start-dev.bat
 ```
 
-**Windows (PowerShell):**
+**PowerShell:**
 ```powershell
 .\start-dev.ps1
 ```
 
-**Linux/Mac/WSL:**
-```bash
-./start-dev.sh
-```
-
 실행 스크립트는 다음을 자동으로 수행합니다:
 1. Node.js 및 npm 설치 확인
-2. 의존성 자동 설치 (필요한 경우)
-3. 백엔드 서버 시작 (포트 5000)
-4. 프론트엔드 서버 시작 (포트 3000)
-5. 브라우저로 http://localhost:3000 자동 열기
+2. 환경 변수 파일 (.env) 확인
+3. 의존성 자동 설치 (필요한 경우)
+4. 백엔드 서버 시작 (포트 5000)
+5. 프론트엔드 서버 시작 (포트 3000)
+6. 브라우저로 http://localhost:3000 자동 열기
+
+**중요**: 백엔드와 프론트엔드 터미널 창이 별도로 열립니다. 에러 발생 시 해당 창에서 에러 메시지를 확인하세요.
 
 ### 수동 실행
 
 **백엔드:**
-```bash
+```cmd
 cd backend
 npm run dev
 ```
 
 **프론트엔드:**
-```bash
+```cmd
 cd frontend
 npm run dev
 ```
 
 ### 서버 종료
 
-**Windows (CMD/명령 프롬프트):**
+**명령 프롬프트(CMD):**
 ```cmd
 stop-dev.bat
 ```
 
-**Windows (PowerShell):**
+**PowerShell:**
 ```powershell
 .\stop-dev.ps1
 ```
 
-**Linux/Mac/WSL:**
-```bash
-./stop-dev.sh
-```
-
-또는 실행 창에서 `Ctrl+C`를 누르세요.
+또는 "MazicAlign Backend" 및 "MazicAlign Frontend" 터미널 창을 닫으세요.
 
 ## 접속 주소
 
@@ -143,23 +130,32 @@ stop-dev.bat
 
 ## 문제 해결
 
-### PowerShell에서 ".bat 파일이 인식되지 않습니다" 오류
+### "ERR_CONNECTION_REFUSED" 또는 "연결을 거부했습니다" 오류
 
-**원인**: PowerShell은 현재 디렉토리의 실행 파일을 자동으로 인식하지 않으며, `.bat` 파일 대신 `.ps1` 파일을 사용해야 합니다.
+**원인**: 서버가 시작되지 않았거나 시작 중 에러 발생
 
 **해결방법**:
-1. PowerShell 전용 스크립트 사용:
-   ```powershell
-   .\install.ps1
-   .\start-dev.ps1
-   .\stop-dev.ps1
-   ```
-2. 또는 명령 프롬프트(CMD)에서 `.bat` 파일 사용:
+1. **"MazicAlign Backend"** 및 **"MazicAlign Frontend"** 터미널 창에서 에러 메시지 확인
+2. 빨간색 에러 메시지가 보이면 해당 내용 확인
+3. 환경 변수 파일 확인:
+   - `backend\.env` 파일이 존재하고 Firebase 설정이 올바른지 확인
+   - `frontend\.env` 파일이 존재하고 Firebase 설정이 올바른지 확인
+4. 포트 충돌 확인:
    ```cmd
-   install.bat
-   start-dev.bat
    stop-dev.bat
    ```
+   실행 후 다시 `start-dev.bat` 실행
+
+### PowerShell에서 ".bat 파일이 인식되지 않습니다" 오류
+
+**원인**: PowerShell은 `.bat` 파일 대신 `.ps1` 파일을 사용해야 합니다.
+
+**해결방법**:
+```powershell
+.\install.ps1
+.\start-dev.ps1
+.\stop-dev.ps1
+```
 
 ### "내부 또는 외부 명령어로 인식되지 않습니다" 오류
 
@@ -167,22 +163,19 @@ stop-dev.bat
 
 **해결방법**:
 1. Node.js 설치: https://nodejs.org/ (LTS 버전 권장)
-2. 설치 후 터미널/명령 프롬프트 재시작
+2. 설치 후 명령 프롬프트 재시작
 3. 확인: `node --version` 및 `npm --version` 실행
 
-### 의존성 설치 오류
+### 환경 변수 파일 오류
+
+**원인**: `.env` 파일이 없거나 잘못 설정됨
 
 **해결방법**:
-```cmd
-# Windows (CMD)
-install.bat
-
-# Windows (PowerShell)
-.\install.ps1
-
-# Linux/Mac
-./install.sh
-```
+1. `SETUP.md` 파일 참조하여 환경 변수 설정
+2. Firebase 프로젝트 설정에서 올바른 값 복사
+3. 파일 위치 확인:
+   - `backend\.env`
+   - `frontend\.env`
 
 ### 포트 충돌 오류
 
@@ -190,14 +183,7 @@ install.bat
 
 **해결방법**:
 ```cmd
-# Windows (CMD)
 stop-dev.bat
-
-# Windows (PowerShell)
-.\stop-dev.ps1
-
-# Linux/Mac
-./stop-dev.sh
 ```
 
 ### 브라우저가 자동으로 열리지 않음
